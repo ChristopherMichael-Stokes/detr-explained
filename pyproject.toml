@@ -1,0 +1,56 @@
+[project]
+name = "detr"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # "cython",
+    # "numpy",
+    # "git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAPI&egg=pycocotools",
+    # "submitit",
+    # "torch>=1.5.0",
+    # "torchvision>=0.6.0",
+    # "git+https://github.com/cocodataset/panopticapi.git#egg=panopticapi",
+    # "scipy",
+    # "onnx",
+    # "onnxruntime"
+    "cython>=3.1.4",
+    "numpy>=2.3.3",
+    "onnx>=1.19.0",
+    "onnxruntime>=1.23.0",
+    "panopticapi",
+    "pycocotools>=2.0.2",
+    "scipy>=1.16.2",
+    "submitit>=1.5.3",
+    "torch>=2.8.0",
+    "torchvision>=0.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=6.30.1",
+    "ruff>=0.13.2",
+    "ty>=0.0.1a21",
+]
+detectron = ["detectron2"]
+
+[tool.uv.sources]
+panopticapi = { git = "https://github.com/cocodataset/panopticapi.git" }
+# pycocotools = { git = "https://github.com/cocodataset/cocoapi.git", subdirectory = "PythonAPI" }
+detectron2 = { git = "https://github.com/facebookresearch/detectron2.git"}
+
+[tool.uv.extra-build-dependencies]
+pycocotools = ["numpy"]
+detectron2 = [ "torch", "torchvision", "pycocotools" ]
+    # { requirement = "torch", match-runtime = true },
+    # { requirement = "torchvision", match-runtime = true },
+    # ]
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ['datasets', 'models', 'util']
+module-root = ""
